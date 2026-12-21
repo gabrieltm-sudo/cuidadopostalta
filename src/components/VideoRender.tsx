@@ -50,7 +50,7 @@ const VideoRender = ({
 			aria-labelledby={headingId}
 			className={`w-full border-2 border-gray-200 bg-white ${className}`.trim()}
 		>
-			{/* Cabeçalho do card */}
+			{/* header do card */}
 			<div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#003366] bg-[#DCEEEF]/40 px-4 py-3 sm:px-6 sm:py-4">
 				<div className="flex min-w-0 items-center gap-2.5">
 					<Video size={22} className="shrink-0 text-[#003366]" aria-hidden="true" />
@@ -132,7 +132,6 @@ const VideoRender = ({
 						)}
 					</div>
 
-					{/* Legenda, créditos, link externo e resumo em texto opcional */}
 					<figcaption className="space-y-4 border-t-2 border-gray-200 px-4 py-4 sm:px-6">
 						{description && (
 							<p className="text-base leading-7 text-gray-700">{description}</p>

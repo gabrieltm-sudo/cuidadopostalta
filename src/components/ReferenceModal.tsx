@@ -54,14 +54,10 @@ const ReferenceModal = ({ isOpen, onClose, references }: ReferenceModalProps) =>
   if (!isOpen) return null;
 
   return (
-    // Fundo escurecido (clicar fora fecha o modal)
-    <div
+    <div 
       onClick={onClose}
-      className={`fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm transition-opacity duration-200 ${
-        'opacity-100'
-      }`}
+      className={`fixed inset-0 z-100 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm transition-opacity duration-200 ${'opacity-100'}`}
     >
-      {/* Caixa do Modal */}
       <div
         role="dialog"
         aria-modal="true"
@@ -71,7 +67,6 @@ const ReferenceModal = ({ isOpen, onClose, references }: ReferenceModalProps) =>
           'translate-y-0 scale-100 opacity-100'
         }`}
       >
-        {/* Cabeçalho */}
         <div className="flex items-center justify-between gap-4 border-b-2 border-[#003366] px-6 py-4 md:px-8">
           <h2 id="reference-modal-title" className="text-xl font-bold text-[#003366] sm:text-2xl">
             Referências Bibliográficas
@@ -86,7 +81,6 @@ const ReferenceModal = ({ isOpen, onClose, references }: ReferenceModalProps) =>
           </button>
         </div>
 
-        {/* Lista de Referências (rola dentro do modal) */}
         <div className="flex-1 overflow-y-auto px-6 py-5 md:px-8">
           <ol className="flex flex-col gap-4 text-left text-base leading-7 text-gray-700">
             {references.map((ref, index) => (
@@ -103,7 +97,6 @@ const ReferenceModal = ({ isOpen, onClose, references }: ReferenceModalProps) =>
           </ol>
         </div>
 
-        {/* Rodapé */}
         <div className="flex justify-end border-t-2 border-gray-200 px-6 py-4 md:px-8">
           <button
             onClick={onClose}
