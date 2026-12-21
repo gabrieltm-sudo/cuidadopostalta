@@ -1,10 +1,11 @@
-import { useState }	from 'react'
 import CarouselImages from '../components/CarouselImages'
+import Alert from '../components/Alert'
 import PageLayout from '../components/PageLayout'
+import Section from '../components/Section'
+import PageBanner from '../components/PageBanner'
+import References from '../components/References'
 import ImageFocus from '../components/ImageFocus'
 
-import ReferenceModal from '../components/ReferenceModal'
-import { BookOpen } from 'lucide-react'
 
 import drenoImage from '../images/Drenos/dreno.png'
 import limpezaCurativo from '../images/Drenos/DrenoLimpeza/limpezaCurativo.png'
@@ -37,7 +38,6 @@ const Drenos = () => {
 		{ id: 'penrose', label: 'Dreno Penrose' },
 	]
 
-	const [isRefModalOpen, setIsRefModalOpen] = useState(false);
 	const references = [
 		"Sondas, Catéteres e Drenos – Quero Instrumentar FMRP-USP https://share.google/RGsrWN80tChVmguPs",
 		"Tipos de drenos cirúrgicos e cuidados da enfermagem | Artmed https://share.google/2W57m991VrcUBbha3",
@@ -49,21 +49,14 @@ const Drenos = () => {
 
 	return (
 		<PageLayout title="Cuidados com Drenos" tocItems={tocItems}>
-			<h2
-				id="portovac"
-				className="scroll-mt-24 bg-[#003366] text-white font-bold py-3 px-4 w-full mb-6 mt-12"
-			>
-				CUIDADOS COM DRENO: SUCTOR/PORTOVAC
-			</h2>
+			<Alert>
+				Não eleve o dreno: mantenha o reservatório sempre abaixo do local de inserção, sem encostar no chão. Siga as orientações da equipe de saúde.
+			</Alert>
+
+			<PageBanner id="portovac">CUIDADOS COM DRENO: SUCTOR/PORTOVAC</PageBanner>
 
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-				<section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-					<p className="mt-4 rounded border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800 col-span-2">
-						Mantenha o reservatório do dreno Suctor/Portovac abaixo do local de inserção, sem encostar no chão. Siga as orientações da equipe de saúde.
-					</p>
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						O que é e Finalidade
-					</h3>
+				<Section title="O que é e Finalidade" wide>
 					<div className="p-4 md:flex gap-4">
 							<ul className="list-disc text-justify space-y-3 pl-5 leading-7 marker:font-bold marker:text-[#003366] marker:text-lg">
 							<li>Dreno de sistema fechado. Não deve tracionar (puxar);</li>
@@ -82,23 +75,17 @@ const Drenos = () => {
 							Evitar o acúmulo de algo que pode tornar-se um foco de infecção.
 						</li>
 					</ul>
-				</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						Esvaziamento do reservatório Suctor/Portovac
-					</h3>
+				<Section title="Esvaziamento do reservatório Suctor/Portovac" wide>
 					<div className="p-4">
 						<CarouselImages steps={limpezaPassos} />
 					</div>
-				</section>
+				</Section>
 
 
 
-				<section className="bg-white border-2 border-gray-200 p-6">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						Cuidados com o dreno
-					</h3>
+				<Section title="Cuidados com o dreno" wide={true}>
 					<ul className="list-disc text-justify space-y-3 pl-5 leading-7 marker:font-bold marker:text-[#003366] marker:text-lg">
 						<li>
 							Realizar a limpeza de 2 a 3 vezes por dia;
@@ -121,13 +108,10 @@ const Drenos = () => {
 						</li>
 						<li>Atenção para não puxar o dreno nas mudanças de posição e ao levantar.</li>
 					</ul>
-				</section>
+				</Section>
 			</div>
 
-<div className="grid grid-cols-1 gap-6 md:grid-cols-2"><section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						Limpeza do curativo: cuidados comuns
-					</h3>
+<div className="grid grid-cols-1 gap-6 md:grid-cols-2"><Section title="Limpeza do curativo: cuidados comuns" wide>
 					<p className="mb-4">Realize os cuidados conforme as orientações recebidas para o seu tipo de dreno.</p>
 <ul className="list-disc text-justify space-y-3 pl-5 leading-7 marker:font-bold marker:text-[#003366] marker:text-lg">
 						<li>
@@ -140,20 +124,12 @@ const Drenos = () => {
 
 					<ImageFocus src={limpezaCurativo} alt="Forma de limpar curativo" className="mx-auto max-w-full"
 					/>
-				</section></div>
+				</Section></div>
 
-			<h2
-				id="penrose"
-				className="scroll-mt-24 bg-[#003366] text-white font-bold py-3 px-4 w-full mb-6 mt-12"
-			>
-				CUIDADOS COM DRENO: PENROSE
-			</h2>
+			<PageBanner id="penrose">CUIDADOS COM DRENO: PENROSE</PageBanner>
 
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-				<section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						O que é e Finalidade
-					</h3>
+				<Section title="O que é e Finalidade" wide>
 						<ul className="list-disc text-justify space-y-3 pl-5 leading-7 marker:font-bold marker:text-[#003366] marker:text-lg">
 							<li>
 								Dreno de sistema aberto. Deve ser observado e tracionado em cada curativo quando indicado e cortado o excesso;
@@ -170,12 +146,9 @@ const Drenos = () => {
 								Evitar o acúmulo de algo que pode tornar-se um foco de infecção.
 							</li>
 						</ul>
-				</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						Cuidados no domicílio
-					</h3>
+				<Section title="Cuidados no domicílio" wide={true}>
 
 					<ul className="list-disc text-justify space-y-3 pl-5 leading-7 marker:font-bold marker:text-[#003366] marker:text-lg">
 						<li>
@@ -191,14 +164,11 @@ const Drenos = () => {
 							Coloque gazes entre o dreno e a pele e outra sobre o dreno e fixe com micropore, conforme necessidade.
 						</li>
 					</ul>
-				</section>
+				</Section>
 
 
 
-				<section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						Atenção e Quando procurar o serviço de saúde
-					</h3>
+				<Section title="Atenção e Quando procurar o serviço de saúde" wide>
 					<ul className="list-disc text-justify space-y-3 pl-5 leading-7 marker:font-bold marker:text-[#003366] marker:text-lg">
 						<li>
 							Se tiver temperatura acima de 37,5°C;
@@ -219,23 +189,9 @@ const Drenos = () => {
 							Se o líquido aumentar subitamente, ficar com aspecto de pus e com odor.
 						</li>
 					</ul>
-				</section>
+				</Section>
 
-				<div className="flex items-center justify-center pt-2 md:col-span-2">
-                        <button
-                            onClick={() => setIsRefModalOpen(true)}
-                            className="inline-flex min-h-11 cursor-pointer items-center gap-2 border-2 border-[#003366] bg-white px-6 py-2 font-bold text-[#003366] transition-colors duration-200 hover:bg-[#003366] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003366]"
-                        >
-                            <BookOpen size={20} aria-hidden="true" />
-                            Ver Referências
-                        </button>
-                    </div>
-
-                    <ReferenceModal
-                        isOpen={isRefModalOpen}
-                        onClose={() => setIsRefModalOpen(false)}
-                        references={references}
-                    />
+				<References references={references} />
 			</div>
 		</PageLayout>
 	)
