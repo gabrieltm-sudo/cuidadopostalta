@@ -1,6 +1,5 @@
+import { useEffect } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
 
 type TocItem = {
     id: string
@@ -13,19 +12,14 @@ type PageLayoutProps = {
     tocItems: TocItem[]
 }
 
-const PageLayout = ({ title, children, tocItems }: PageLayoutProps) => (
-    <main className="min-h-screen bg-gray-50 text-base leading-relaxed text-gray-700">
-        <header className="border-b-2 border-[#0A4D68] bg-[#DCEEEF] px-4 py-6 text-center sm:px-8">
-            <div className="mx-auto mb-2 flex max-w-7xl">
-                <Link
-                    to="/"
-                    onClick={() => window.scrollTo({ top: 0, behavior: 'instant' })}
-                    className="inline-flex min-h-11 items-center gap-2 rounded text-sm font-bold text-[#003366] hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#003366]"
-                >
-                    <ArrowLeft size={18} aria-hidden="true" />
-                    Voltar
-                </Link>
-            </div>
+const PageLayout = ({ title, children, tocItems }: PageLayoutProps) => {
+    useEffect(() => {
+        document.title = `${title} | Cartilha de Cuidados Pós-Alta`
+    }, [title])
+
+    return (
+    <main id="conteudo" tabIndex={-1} className="min-h-screen outline-none bg-gray-50 text-base leading-relaxed text-gray-700">
+        <header className="border-b-4 border-[#0A4D68] bg-white px-4 py-8 text-center sm:px-8">
             <h1 className="text-2xl font-black text-[#0A4D68] sm:text-3xl">
                 {title}
             </h1>
@@ -55,6 +49,7 @@ const PageLayout = ({ title, children, tocItems }: PageLayoutProps) => (
             </aside>
         </div>
     </main>
-)
+    )
+}
 
 export default PageLayout

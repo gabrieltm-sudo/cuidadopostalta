@@ -1,9 +1,9 @@
 import Illustrations from '../components/Illustrations'
-import { useState } from 'react'
 import PageLayout from '../components/PageLayout'
+import Section from '../components/Section'
+import PageBanner from '../components/PageBanner'
+import References from '../components/References'
 
-import ReferenceModal from '../components/ReferenceModal'
-import { BookOpen } from 'lucide-react'
 
 const Traqueostomia = () => {
     const tocItems = [
@@ -13,7 +13,6 @@ const Traqueostomia = () => {
         { id: 'alerta', label: 'Sinais de alerta' },
     ]
 
-    const [isRefModalOpen, setIsRefModalOpen] = useState(false);
     const references = [
 		"Imagem indicada no material da equipe: Hospital de Clínicas de Porto Alegre. https://www.hcpa.edu.br/area-do-paciente-apresentacao/area-do-paciente-sua-saude/educacao-em-saude?catid=2&id=15&m=0&task=download.send",
         "pes_019_-_traqueostomia_orientações_para_pacientes_e_familiares_rev2_2025-maio_pub.pdf https://share.google/t2BNevsV9hnhnlSql",
@@ -24,19 +23,11 @@ const Traqueostomia = () => {
     
     return (
         <PageLayout title="Traqueostomia" tocItems={tocItems}>
-            <h2
-                id="oque-e"
-                className="scroll-mt-24 bg-[#003366] px-4 py-3 text-base font-bold text-white sm:text-lg"
-            >
-                CUIDADOS COM TRAQUEOSTOMIA
-            </h2>
+            <PageBanner id="oque-e">CUIDADOS COM TRAQUEOSTOMIA</PageBanner>
 
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        O que é a traqueostomia?
-                    </h3>
+                <Section title="O que é a traqueostomia?" wide>
                     <p className="text-base leading-7 text-gray-700">
                         É um procedimento cirúrgico que cria uma abertura (estoma) na parte frontal do pescoço, diretamente na traqueia. Um tubo ou cânula é inserido nessa abertura para permitir a passagem de ar e facilitando a respiração.
                     </p>
@@ -46,12 +37,9 @@ const Traqueostomia = () => {
                     </p>
                 
                     <Illustrations items={[{"alt":"Desenho da localização da traqueostomia, à frente da traqueia.","caption":"Localização da traqueostomia.","src":"/images/material-equipe/traqueostomia-localizacao.png"}]} />
-</section>
+                </Section>
 
-                <section id="cuidados" className="scroll-mt-24 bg-white border-2 border-gray-200 p-6">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        Cuidados diários
-                    </h3>
+                <Section title="Cuidados diários" id="cuidados">
                     <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                         <li>Manter o local limpo e seco;</li>
                         <li>Evitar puxar ou mexer no tubo da traqueostomia;</li>
@@ -61,12 +49,9 @@ const Traqueostomia = () => {
                     </ul>
                 
                     <Illustrations items={[{"alt":"Fotografia de cânula de traqueostomia fixada no pescoço.","caption":"Exemplo de cânula de traqueostomia.","src":"/images/material-equipe/traqueostomia-canula.png"}]} />
-</section>
+                </Section>
 
-                <section id="higiene" className="scroll-mt-24 bg-white border-2 border-gray-200 p-6">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        Higiene e troca do curativo
-                    </h3>
+                <Section title="Higiene e troca do curativo" id="higiene">
                     <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                         <li>Lavar bem as mãos antes de qualquer cuidado;</li>
                         <li>Limpar a pele ao redor do estoma com solução salina ou conforme indicação;</li>
@@ -74,12 +59,9 @@ const Traqueostomia = () => {
                         <li>Não usar objetos pontiagudos ou materiais que possam irritar a pele;</li>
                         <li>Observar se há secreções excessivas ou odor forte.</li>
                     </ul>
-                </section>
+                </Section>
 
-                <section id="alerta" className="scroll-mt-24 border-2 border-gray-200 bg-white p-6 md:col-span-2">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        Sinais de alerta
-                    </h3>
+                <Section title="Sinais de alerta" id="alerta" wide>
                     <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                         <li>Febre ou calor no local;</li>
                         <li>Secreção muito abundante, amarelada ou com odor;</li>
@@ -87,27 +69,13 @@ const Traqueostomia = () => {
                         <li>Vermelhidão, inchaço ou secreção no estoma;</li>
                         <li>Deslocamento do tubo ou obstrução.</li>
                     </ul>
-                    <div className="mt-5 rounded border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800">
+                    <div className="mt-5 rounded border border-red-200 bg-red-50 p-4 text-sm text-red-800 font-bold">
                         Importante: se houver qualquer sinal de dificuldade respiratória, solicite
                         ajuda imediata do serviço de saúde ou do responsável pela assistência.
                     </div>
-                </section>
+                </Section>
 
-                <div className="flex items-center justify-center pt-2 md:col-span-2">
-                        <button
-                            onClick={() => setIsRefModalOpen(true)}
-                            className="inline-flex min-h-11 cursor-pointer items-center gap-2 border-2 border-[#003366] bg-white px-6 py-2 font-bold text-[#003366] transition-colors duration-200 hover:bg-[#003366] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003366]"
-                        >
-                            <BookOpen size={20} aria-hidden="true" />
-                            Ver Referências
-                        </button>
-                    </div>
-
-                    <ReferenceModal
-                        isOpen={isRefModalOpen}
-                        onClose={() => setIsRefModalOpen(false)}
-                        references={references}
-                    />
+                <References references={references} />
 
             </div>
         </PageLayout>

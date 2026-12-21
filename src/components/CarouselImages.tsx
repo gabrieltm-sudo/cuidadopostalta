@@ -61,10 +61,7 @@ const StepCarousel = ({ steps }: StepCarouselProps) => {
   return (
     <div className="relative flex flex-col border-2 border-gray-200 bg-gray-50">
       
-      {/* Área Superior: Imagem, Indicadores e Setas */}
       <div className="relative flex h-80 w-full items-center justify-center md:h-96">
-        
-        {/* Indicadores Superiores (Quadrados Flat) */}
         <div className="absolute top-4 z-10 flex gap-2">
           {steps.map((_, index) => (
             <button
@@ -79,7 +76,6 @@ const StepCarousel = ({ steps }: StepCarouselProps) => {
           ))}
         </div>
 
-        {/* Imagem */}
         <div className="absolute inset-0 touch-pan-y overflow-hidden" onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} onPointerCancel={() => touchStart.current ={x: 0, y: 0}}>
           <div 
             className="flex h-full transition-transform duration-700 ease-out" 
@@ -102,20 +98,6 @@ const StepCarousel = ({ steps }: StepCarouselProps) => {
           </div>
         </div>
 
-        {/* Imagem anterior - Comentado */}
-        {/*{steps[currentIndex].image ? (
-          <img
-            src={steps[currentIndex].image}
-            alt={`Ilustração do passo ${steps[currentIndex].id}`}
-            className="h-full w-full object-contain"
-          />
-        ) : (
-          <div className="font-bold text-gray-400 text-center">
-            [Imagem: Passo {steps[currentIndex].id}]
-          </div>
-        )}*/}
-
-        {/* Botão Anterior (Seta Esquerda) */}
         <button
           onClick={prevSlide}
           disabled={currentIndex === 0}
@@ -125,7 +107,6 @@ const StepCarousel = ({ steps }: StepCarouselProps) => {
           <ChevronLeft size={36} />
         </button>
 
-        {/* Botão Próximo (Seta Direita) */}
         <button
           onClick={nextSlide}
           disabled={currentIndex === steps.length - 1}
@@ -136,7 +117,6 @@ const StepCarousel = ({ steps }: StepCarouselProps) => {
         </button>
       </div>
 
-      {/* Área Inferior: Faixa de Legenda */}
       <div className="flex min-h-11 w-full items-center justify-center bg-gray-600 p-4 text-center text-white">
         <p className="text-base font-bold md:text-lg">
           {steps[currentIndex].id}. {steps[currentIndex].text}

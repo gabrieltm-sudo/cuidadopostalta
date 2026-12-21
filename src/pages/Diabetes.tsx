@@ -1,9 +1,10 @@
 import Illustrations from '../components/Illustrations'
-import { useState } from 'react'
-import ReferenceModal from '../components/ReferenceModal'
-import { BookOpen } from 'lucide-react'
 
 import PageLayout from '../components/PageLayout'
+import Section from '../components/Section'
+import PageBanner from '../components/PageBanner'
+import Alert from '../components/Alert'
+import References from '../components/References'
 import ImageFocus from '../components/ImageFocus'
 import imagemGenerica from '../images/Diabetes/diabeteImagem.png'
 import comoPinçar from '../images/Diabetes/comoPinçar.png'
@@ -13,7 +14,6 @@ import locaisAplicaçao from '../images/Diabetes/locaisAplicaçao.png'
 const Diabetes = () => {
 
 
-    const [isRefModalOpen, setIsRefModalOpen] = useState(false);
     const references = [
         "BRASIL. Ministério da Saúde. Diabetes (diabetes mellitus). Brasília, DF: Ministério da Saúde, [s. d.]. Disponível em: https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/diabetes Acesso em: 9 out. 2026.",
         "BRASIL. Ministério da Saúde. Comissão Nacional de Incorporação de Tecnologias no Sistema Único de Saúde. Protocolo Clínico e Diretrizes Terapêuticas: diabete melito tipo 2. Brasília, DF: Ministério da Saúde, 2026. Disponível em: https://www.gov.br/conitec/pt-br/midias/protocolos/2026/pcdt-diabete-melito-tipo-2/@@display-file/file Acesso em: 9 out. 2026.",
@@ -43,9 +43,7 @@ const Diabetes = () => {
             <div className="text-base leading-7">
 
                 <section>
-                    <h2 id="o-que-e" className="bg-[#003366] py-2 text-center font-bold text-white">
-                        O que é?
-                    </h2>
+                    <PageBanner id="o-que-e">O que é?</PageBanner>
 
                     <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.7fr)] lg:items-center">
                         <div className="space-y-4">
@@ -95,31 +93,28 @@ const Diabetes = () => {
                         </section>
                     </div>
 
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h2 id="sintomas-tipo-1" className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Sintomas</h2>
+                    <Section title="Sintomas" id="sintomas-tipo-1">
                         <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                             <li>Necessidade de urinar com frequência;</li>
                             <li>Perda de peso;</li>
                             <li>Fome excessiva;</li>
                             <li>Sede excessiva.</li>
                         </ul>
-                    </section>
+                    </Section>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h2 id="tratamento" className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Tratamento</h2>
+                    <Section title="Tratamento" id="tratamento">
                         <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                             <li>Essa doença não possui cura, mas o tratamento pode ajudar.</li>
                             <li>O tratamento visa a manutenção dos níveis de glicose no sangue com acompanhamento regular, insulinoterapia, dieta e exercícios físicos.</li>
                             <li>É necessário injeções diárias de insulina para manterem a glicose no sangue em valores considerados normais (o estado de normalidade da glicemia em jejum é de 70 mg/dl a 100 mg/dl).</li>
                         </ul>
 
-                    <Illustrations items={[{"alt":"Ilustração de uma medição de glicose com glicosímetro.","caption":"Medição de glicose com glicosímetro. O valor desenhado na tela é apenas ilustrativo.","source":"Ilustração identificada como feita por IA no material fornecido pela equipe.","src":"/images/material-equipe/diabetes-glicemia.png"}]} />
-</section>
+                        <Illustrations items={[{"alt":"Ilustração de uma medição de glicose com glicosímetro.","caption":"Medição de glicose com glicosímetro. O valor desenhado na tela é apenas ilustrativo.","source":"Ilustração identificada como feita por IA no material fornecido pela equipe.","src":"/images/material-equipe/diabetes-glicemia.png"}]} />
+                    </Section>
 
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h2 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Regular x NPH</h2>
+                    <Section title="Regular x NPH">
                         <ul className="space-y-4 text-base leading-7 text-gray-700">
                             <li className="bg-blue-50 p-3 border border-blue-100">
                                 <strong className="text-blue-900 block mb-1">A insulina Regular:</strong>
@@ -130,7 +125,7 @@ const Diabetes = () => {
                                 Tem ação intermediária, duração de 12-18h e tem o aspecto turvo.
                             </li>
                         </ul>
-                    </section>
+                    </Section>
                 </div>
 
                 <header id="tipo-2" className="bg-blue-900 text-white px-6 py-4 border-b-4 border-blue-700 mt-12">
@@ -138,15 +133,13 @@ const Diabetes = () => {
                 </header>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h2 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">O que é?</h2>
+                    <Section title="O que é?">
                         <p className="text-base leading-7">
                             O organismo utiliza a insulina com dificuldade e pode produzir menos desse hormônio. Isso aumenta a glicose no sangue. O acompanhamento inclui alimentação, atividade física e medicamentos conforme prescrição.
                         </p>
-                    </section>
+                    </Section>
 
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h2 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Sintomas</h2>
+                    <Section title="Sintomas">
                         <ul className="list-disc space-y-3 pl-5 text-base leading-7">
                             <li>Fome frequente;</li>
                             <li>Sede constante;</li>
@@ -155,20 +148,18 @@ const Diabetes = () => {
                             <li>Feridas que demoram para cicatrizar;</li>
                             <li>Visão embaçada.</li>
                         </ul>
-                    </section>
+                    </Section>
 
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h2 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Tratamento e Prevenção</h2>
+                    <Section title="Tratamento e Prevenção">
                         <p className="text-base leading-7">
                             O tratamento é feito por meio de cuidados individuais, como dieta
                             e atividade física, e do uso de medicamentos antidiabéticos. A
                             prevenção se dá a partir de hábitos saudáveis, com uma boa
                             alimentação e a prática de atividades físicas.
                         </p>
-                    </section>
+                    </Section>
 
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h2 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Problemas Associados</h2>
+                    <Section title="Problemas Associados">
                         <p className="text-base leading-7">A DM pode estar acompanhada de outros problemas de saúde como:</p>
                         <ul className="mt-3 list-disc space-y-2 pl-5 text-base leading-7">
                             <li>Triglicerídios elevados;</li>
@@ -177,12 +168,11 @@ const Diabetes = () => {
                             <li>Sedentarismo;</li>
                             <li>Pressão alta.</li>
                         </ul>
-                    </section>
+                    </Section>
                 </div>
 
-                <section className="bg-white border-2 border-gray-200 p-6">
-                    <h2 id="aplicacao-insulina" className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Modo de aplicação da insulina na seringa</h2>
-                    <p className="mb-4 rounded border border-blue-200 bg-blue-50 p-4">Estas orientações se aplicam a quem usa insulina, tanto no tipo 1 quanto no tipo 2. Siga a prescrição e a técnica ensinada pela equipe de saúde.</p>
+                <Section title="Modo de aplicação da insulina na seringa" id="aplicacao-insulina">
+                    <Alert variant="info" className="mb-4">Estas orientações se aplicam a quem usa insulina, tanto no tipo 1 quanto no tipo 2. Siga a prescrição e a técnica ensinada pela equipe de saúde.</Alert>
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         <div>
                             <ol className="mb-6 list-decimal space-y-4 pl-5 text-base leading-7 text-gray-700">
@@ -203,7 +193,7 @@ const Diabetes = () => {
                             <ImageFocus src={comoAplicar} alt="Ilustração: Ângulos de aplicação da agulha na pele (90º e 45º)" className="mx-auto max-w-full" />
                         </div>
                     </div>
-                </section>
+                </Section>
 
                 <section className="bg-white border-2 border-gray-200 p-6 mt-12">
                     <h2 id="locais-aplicacao" className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">Locais para aplicação</h2>
@@ -215,18 +205,10 @@ const Diabetes = () => {
                     </div>
                 </section>
 
-                <h2
-                    id="cuidados-insulina"
-                    className="scroll-mt-24 bg-[#003366] text-white font-bold py-3 px-4 w-full mb-6 mt-12"
-                >
-                    CUIDADOS GERAIS
-                </h2>
+                <PageBanner id="cuidados-insulina">CUIDADOS GERAIS</PageBanner>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-                        <h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-                            Cuidados com a Insulina
-                        </h3>
+                    <Section title="Cuidados com a Insulina" wide>
                         <ul className="list-disc space-y-3 pl-5 text-base leading-7">
                             <li>Anotar a data de abertura no frasco;</li>
                             <li>Não congelar o frasco da insulina, pois perde seu efeito;</li>
@@ -236,12 +218,9 @@ const Diabetes = () => {
                             <li><strong>Insulina em uso (frasco ou caneta descartável):</strong> sob refrigeração, entre 2 e 8°C e em temperatura ambiente até 30°C. Com validade de 4 a 8 semanas após a data de abertura.</li>
                             <li><strong>Insulina em uso (caneta recarregável contendo refil):</strong> temperatura ambiente até 30°C com validade de 4 a 8 semanas após a data de abertura.</li>
                         </ul>
-                    </section>
+                    </Section>
 
-                    <section id="descarte" className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-                        <h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-                            Descarte da seringa e da agulha
-                        </h3>
+                    <Section title="Descarte da seringa e da agulha" id="descarte" wide>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <p className="mb-4 text-base leading-7">
@@ -256,41 +235,27 @@ const Diabetes = () => {
                                 <p className="flex items-center gap-2"><span>X</span> Não jogar no Lixo Comum</p>
                             </div>
                         </div>
-                    </section>
+                    </Section>
                 </div>
 
-                <h2
-                    id="cuidados-saude"
-                    className="scroll-mt-24 bg-[#003366] text-white font-bold py-3 px-4 w-full mb-6 mt-12"
-                >
-                    CUIDADOS COM A SAÚDE DA PESSOA QUE VIVE COM DIABETES
-                </h2>
+                <PageBanner id="cuidados-saude">CUIDADOS COM A SAÚDE DA PESSOA QUE VIVE COM DIABETES</PageBanner>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-                            Neuropatia Diabética
-                        </h3>
+                    <Section title="Neuropatia Diabética">
                         <p className="text-base leading-7">
                             O diabetes pode causar danos aos nervos, com formigamento e alteração da sensibilidade. Examine os pés diariamente e mantenha o acompanhamento com a equipe de saúde.
                         </p>
-                    </section>
+                    </Section>
 
-                    <section className="bg-white border-2 border-gray-200 p-6">
-                        <h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-                            Problemas nos olhos
-                        </h3>
+                    <Section title="Problemas nos olhos">
                         <ul className="list-disc space-y-3 pl-5 text-base leading-7">
                             <li>Glaucoma;</li>
                             <li>Catarata;</li>
                             <li>Retinopatia diabética.</li>
                         </ul>
-                    </section>
+                    </Section>
 
-                    <section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-                        <h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-                            Problemas arteriais e amputações
-                        </h3>
+                    <Section title="Problemas arteriais e amputações" wide>
                         <p className="text-base leading-7 mb-4">A maioria das amputações são evitáveis com:</p>
                         <ul className="list-disc space-y-3 pl-5 text-base leading-7">
                             <li>Cuidados regulares de examinar diariamente os pés, principalmente entre os dedos;</li>
@@ -302,32 +267,15 @@ const Diabetes = () => {
                             <li>Lavar diariamente os pés, secando-os, especialmente entre os dedos;</li>
                             <li>Pacientes com DM podem apresentar feridas com difícil cicatrização.</li>
                         </ul>
-                    </section>
+                    </Section>
 
-                    <section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-                        <h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-                            Alteração de humor, ansiedade e depressão
-                        </h3>
+                    <Section title="Alteração de humor, ansiedade e depressão" wide>
                         <p className="text-base leading-7">
                             O diagnóstico pode afetar o bem-estar emocional. Converse com a equipe de saúde e procure apoio profissional quando necessário.
                         </p>
-                    </section>
+                    </Section>
                 </div>
-                <div className="flex items-center justify-center pt-2 md:col-span-2">
-                    <button
-                        onClick={() => setIsRefModalOpen(true)}
-                        className="inline-flex min-h-11 cursor-pointer items-center gap-2 border-2 border-[#003366] bg-white px-6 py-2 font-bold text-[#003366] transition-colors duration-200 hover:bg-[#003366] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003366]"
-                    >
-                        <BookOpen size={20} aria-hidden="true" />
-                        Ver Referências
-                    </button>
-                </div>
-
-                <ReferenceModal
-                    isOpen={isRefModalOpen}
-                    onClose={() => setIsRefModalOpen(false)}
-                    references={references}
-                />
+                <References references={references} />
             </div>
         </PageLayout>
     )

@@ -1,6 +1,9 @@
 import Illustrations from '../components/Illustrations'
 import References from '../components/References'
 import PageLayout from '../components/PageLayout'
+import Section from '../components/Section'
+import PageBanner from '../components/PageBanner'
+import Alert from '../components/Alert'
 
 const FeridaOperatoria = () => {
     const tocItems = [
@@ -12,23 +15,15 @@ const FeridaOperatoria = () => {
 
     return (
         <PageLayout title="Cuidados com Ferida Operatória" tocItems={tocItems}>
-            <h2
-                id="o-que-e"
-                className="scroll-mt-24 bg-[#003366] px-4 py-3 text-base font-bold text-white sm:text-lg"
-            >
-                CUIDADOS COM FERIDA OPERATÓRIA
-            </h2>
+            <PageBanner id="o-que-e">CUIDADOS COM FERIDA OPERATÓRIA</PageBanner>
 
 
-            <p className="rounded border-2 border-red-300 bg-red-50 p-4 font-bold text-red-800">
+            <Alert>
                 Antes de realizar qualquer cuidado, siga as orientações dos profissionais de saúde responsáveis pelo seu atendimento.
-            </p>
+            </Alert>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-                <section className="bg-white border-2 border-gray-200 p-6 md:col-span-2">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        O que é a ferida operatória?
-                    </h3>
+                <Section title="O que é a ferida operatória?" wide>
                     <p className="text-base leading-7 text-gray-700">
                         Ferida operatória é a incisão ou abertura realizada durante uma cirurgia,
                         que precisa ser protegida e observada para permitir cicatrização adequada.
@@ -37,12 +32,9 @@ const FeridaOperatoria = () => {
                     </p>
                 
                     <Illustrations items={[{"alt":"Ilustração de uma incisão aberta, suturada e fechada.","caption":"Ilustração das etapas de fechamento de uma incisão. A evolução varia entre pessoas e cirurgias.","src":"/images/material-equipe/ferida-etapas.png"}]} />
-</section>
+                </Section>
 
-                <section id="cuidados" className="scroll-mt-24 bg-white border-2 border-gray-200 p-6">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        Cuidados principais
-                    </h3>
+                <Section title="Cuidados principais" id="cuidados">
                     <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                         <li>Manter a ferida limpa e seca;</li>
                         <li>Não tocar no curativo sem necessidade;</li>
@@ -52,12 +44,9 @@ const FeridaOperatoria = () => {
                     </ul>
                 
                     <Illustrations items={[{"alt":"Fotografia de uma incisão cirúrgica fechada com pontos.","caption":"Exemplo de uma ferida operatória suturada.","src":"/images/material-equipe/ferida-suturada.png"}]} />
-</section>
+                </Section>
 
-                <section id="higiene" className="scroll-mt-24 bg-white border-2 border-gray-200 p-6">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        Higiene e troca do curativo
-                    </h3>
+                <Section title="Higiene e troca do curativo" id="higiene">
                     <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                         <li>Lavar as mãos antes de manipular a ferida;</li>
                         <li>Limpar a pele ao redor com solução prescrita e cuidado;</li>
@@ -65,12 +54,9 @@ const FeridaOperatoria = () => {
                         <li>Trocar o curativo somente quando orientado;</li>
                         <li>Observar se há secreção, cheiro ou alteração na pele.</li>
                     </ul>
-                </section>
+                </Section>
 
-                <section id="alerta" className="scroll-mt-24 border-2 border-gray-200 bg-white p-6 md:col-span-2">
-                    <h3 className="mb-4 border-b-2 border-[#003366] pb-2 text-xl font-bold text-[#003366]">
-                        Quando procurar ajuda
-                    </h3>
+                <Section title="Quando procurar ajuda" id="alerta" wide>
                     <ul className="list-disc space-y-3 pl-5 text-base leading-7 text-gray-700">
                         <li>Febre ou mal-estar;</li>
                         <li>Vermelhidão, calor ou inchaço ao redor da ferida;</li>
@@ -81,23 +67,23 @@ const FeridaOperatoria = () => {
                     <p className="mt-5 rounded border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800">
                         Caso apareçam sinais de infecção ou complicação, procure o serviço de saúde imediatamente.
                     </p>
-                </section>
+                </Section>
             </div>
-        <References items={[
-            {
-                title: 'AGÊNCIA NACIONAL DE VIGILÂNCIA SANITÁRIA (Brasil). Protocolo de prevenção de infecção de sítio cirúrgico (ISC). Brasília, DF: Anvisa, 2026. Disponível em:',
-                url: 'https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/prevencao-e-controle-de-infeccao-e-resistencia-microbiana/prevencao-das-principais-iras/infeccao-de-sitio-cirurgico/protocolo-2-prevecao-de-isc-final.pdf',
-            },
-            {
-                title: 'WORLD HEALTH ORGANIZATION. Global guidelines for the prevention of surgical site infection. 2. ed. Geneva: World Health Organization, 2018. Disponível em:',
-                url: 'https://www.who.int/publications/i/item/9789241550475',
-            },
-            {
-                title: 'CENTERS FOR DISEASE CONTROL AND PREVENTION. Guideline for the prevention of surgical site infection. Atlanta: CDC, 2017. Disponível em:',
-                url: 'https://www.cdc.gov/infection-control/hcp/surgical-site-infection/index.html',
-            },
-        ]} accessedOn="10 nov. 2026" imageSources={[{"title":"Imagem indicada no material da equipe: Medlatec.","url":"https://medlatec.vn/tin-tuc/5-dau-hieu-vet-mo-dang-lanh-va-hoi-phuc-tot"},{"title":"Imagem indicada no material da equipe: Vuelo Pharma.","url":"https://www.vuelopharma.com/feridas-cirurgicas/"}]} />
-</PageLayout>
+            <References items={[
+                {
+                    title: 'AGÊNCIA NACIONAL DE VIGILÂNCIA SANITÁRIA (Brasil). Protocolo de prevenção de infecção de sítio cirúrgico (ISC). Brasília, DF: Anvisa, 2026. Disponível em:',
+                    url: 'https://www.gov.br/anvisa/pt-br/assuntos/servicosdesaude/prevencao-e-controle-de-infeccao-e-resistencia-microbiana/prevencao-das-principais-iras/infeccao-de-sitio-cirurgico/protocolo-2-prevecao-de-isc-final.pdf',
+                },
+                {
+                    title: 'WORLD HEALTH ORGANIZATION. Global guidelines for the prevention of surgical site infection. 2. ed. Geneva: World Health Organization, 2018. Disponível em:',
+                    url: 'https://www.who.int/publications/i/item/9789241550475',
+                },
+                {
+                    title: 'CENTERS FOR DISEASE CONTROL AND PREVENTION. Guideline for the prevention of surgical site infection. Atlanta: CDC, 2017. Disponível em:',
+                    url: 'https://www.cdc.gov/infection-control/hcp/surgical-site-infection/index.html',
+                },
+            ]} accessedOn="10 nov. 2026" imageSources={[{"title":"Imagem indicada no material da equipe: Medlatec.","url":"https://medlatec.vn/tin-tuc/5-dau-hieu-vet-mo-dang-lanh-va-hoi-phuc-tot"},{"title":"Imagem indicada no material da equipe: Vuelo Pharma.","url":"https://www.vuelopharma.com/feridas-cirurgicas/"}]} />
+        </PageLayout>
     )
 }
 

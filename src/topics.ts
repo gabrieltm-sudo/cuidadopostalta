@@ -1,4 +1,4 @@
-import { BedDouble, Bandage, Stethoscope, Droplet, Activity, Wind, Cable, Syringe, HeartPulse } from 'lucide-react'
+import { BedDouble, Bandage, Stethoscope, Droplet, Activity, Wind, Cable, Syringe, HeartPulse, Brain, CloudFog } from 'lucide-react'
 
 export const topicGroups = [
   { title: 'Cuidados após a alta', topics: [
@@ -9,9 +9,11 @@ export const topicGroups = [
     {to:'/estomias', icon: Activity, title:'Estomias', description:'Cuidados com estomias e bolsas coletoras.'},
     {to:'/traqueostomia', icon: Wind, title:'Traqueostomia', description:'Orientações para o cuidado diário.'},
     {to:'/cateter', icon: Cable, title:'Cateter Venoso Central', description:'Cuidados com o cateter no dia a dia.'},
+    {to:'/avc', icon: Brain, title:'AVC e Dislipidemia', description:'Reabilitação, alimentação, mobilidade e controle do colesterol.'},
   ]},
   { title: 'Condições crônicas e cuidados contínuos', topics: [
     {to:'/diabetes', icon: Syringe, title:'Diabetes Mellitus', description:'Cuidados diários e uso de insulina.'},
     {to:'/hipertensao', icon: HeartPulse, title:'Hipertensão Arterial', description:'Acompanhamento e controle da pressão arterial.'},
+    {to:'/asma-dpoc', icon: CloudFog, title:'Asma e DPOC', description:'Reconhecer crises, usar a bombinha e cuidar dos pulmões.'},
   ]},
 ]

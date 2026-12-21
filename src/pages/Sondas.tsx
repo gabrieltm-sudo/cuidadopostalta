@@ -1,11 +1,12 @@
 import Illustrations from '../components/Illustrations'
-import { useState } from 'react'
+import Alert from '../components/Alert'
 import PageLayout from '../components/PageLayout'
+import Section from '../components/Section'
+import PageBanner from '../components/PageBanner'
+import References from '../components/References'
 import CarouselImages from '../components/CarouselImages'
 import ImageFocus from '../components/ImageFocus'
 
-import ReferenceModal from '../components/ReferenceModal'
-import { BookOpen } from 'lucide-react'
 
 import vesicalPosicao from '../images/Sondas/vesical-posicao.png'
 import vesicalFixacaoFeminina from '../images/Sondas/vesical-fixacao-feminina.png'
@@ -35,7 +36,6 @@ const Sondas = () => {
 		{ id: 'vesical-demora', label: 'Vesical de Demora' },
 	]
 
-	const [isRefModalOpen, setIsRefModalOpen] = useState(false);
 	const references = [
 		"Ministério da Saúde — Orientações para o cuidado com o paciente no ambiente domiciliar. https://bvsms.saude.gov.br/bvs/publicacoes/orientacoes_cuidado_paciente_ambiente_domiciliar.pdf",
 		"Sondas, Catéteres e Drenos – Quero Instrumentar FMRP-USP https://share.google/RGsrWN80tChVmguPs",
@@ -50,22 +50,14 @@ const Sondas = () => {
 
 	return (
 		<PageLayout title="Cuidados com Sondas" tocItems={tocItems}>
-			<h2
-				id="enteral"
-				className="scroll-mt-24 mb-6 mt-4 w-full bg-[#003366] px-4 py-3 text-xl font-bold text-white sm:text-2xl"
-			>
-				Sonda Enteral
-			</h2>
+			<PageBanner id="enteral">Sonda Enteral</PageBanner>
 
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
 
-				<p className="mt-4 rounded border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-800 md:col-span-2">
+				<Alert className="mt-4" wide={true}>
 					Deve ser utilizada apenas a dieta prescrita, não sendo permitido o uso de outros alimentos, como leite, sucos, vitaminas, sopas, etc.
-				</p>
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Sonda Gástrica
-					</h3>
+				</Alert>
+				<Section title="Sonda Gástrica">
 					<p>
 						Sonda passada pela boca ou nariz, até o estômago. Indicada quando o
 						paciente tem dificuldade para engolir o alimento por conta própria.
@@ -74,12 +66,9 @@ const Sondas = () => {
 					<div className="mt-5">
 						<CarouselImages steps={sondaGastrica} />
 					</div>
-				</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Sonda Entérica
-					</h3>
+				<Section title="Sonda Entérica">
 					<p>
 						Sonda passada pela boca ou nariz, garganta, esôfago, estômago até o
 						início do intestino. Indicada quando o paciente tem dificuldade para
@@ -90,12 +79,9 @@ const Sondas = () => {
 					<div className="mt-5">
 						<CarouselImages steps={sondaEnterica} />
 					</div>
-				</section>
+				</Section>
 				
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7 md:col-span-2">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Cuidados com a administração de dieta
-					</h3>
+				<Section title="Cuidados com a administração de dieta" wide>
 					<ol className="list-decimal space-y-3 pl-5 leading-7 marker:font-bold">
 						<li>Higienize as mãos;</li>
 						<li>Encha o frasco com o volume prescrito;</li>
@@ -126,13 +112,13 @@ const Sondas = () => {
 						elevada de 45° a 90° por <b>30 minutos</b>.
 					</p>
 				
+					<Alert className="mt-4">
+						Na administração da dieta, use apenas a dieta prescrita. Não é permitido usar outros alimentos, como leite, sucos, vitaminas e sopas.
+					</Alert>
                     <Illustrations items={[{"alt":"Ilustração de uma pessoa com cabeceira elevada recebendo dieta por sonda.","caption":"Ilustração da administração de dieta por sonda.","src":"/images/material-equipe/sonda-administracao-dieta.png"}]} />
-</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						Quando trocar a sonda?
-					</h3>
+				<Section title="Quando trocar a sonda?">
 					<ul className="list-disc space-y-3 pl-5 text-base leading-7">
 						<li>Sonda Ressecada, rachada ou dobrada;</li>
 						<li>Sonda obstruída;</li>
@@ -148,12 +134,9 @@ const Sondas = () => {
 					</p>
 				
                     <Illustrations items={[{"alt":"Ilustração de manuseio da sonda com indicação para evitar puxá-la.","caption":"Atenção ao manuseio para evitar a tração da sonda.","src":"/images/material-equipe/sonda-evitar-tracao.png"}]} />
-</section>
+			</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Higiene Bucal
-					</h3>
+				<Section title="Higiene Bucal">
 					<p>
 						Mesmo com as sondas é importante realizar a higiene da boca para
 						evitar o acúmulo de microrganismos e reduzir o risco de infecções
@@ -179,21 +162,13 @@ const Sondas = () => {
 							realizada a higiene.
 						</li>
 					</ul>
-				</section>
+				</Section>
 			</div>
 
-			<h2
-				id="vesical-alivio"
-				className="scroll-mt-24 mb-6 mt-10 w-full bg-[#003366] px-4 py-3 text-xl font-bold text-white sm:text-2xl"
-			>
-				CUIDADOS COM SONDA VESICAL DE ALÍVIO
-			</h2>
+			<PageBanner id="vesical-alivio">CUIDADOS COM SONDA VESICAL DE ALÍVIO</PageBanner>
 
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						O que é?
-					</h3>
+				<Section title="O que é?">
 					<p>
 						É um dispositivo invasivo que percorre a uretra até a bexiga, para
 						permitir que a urina presente na bexiga seja esvaziada e após isso é
@@ -207,12 +182,9 @@ const Sondas = () => {
 						pacientes e familiares devidamente capacitados! Procurar equipe de
 						saúde se: Grande resistência ao passar a sonda de alívio.
 					</p>
-				</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Materiais Para realizar a sondagem
-					</h3>
+				<Section title="Materiais Para realizar a sondagem">
 					<ul className="list-disc space-y-3 pl-5 text-base leading-7">
 						<li>Sonda de alívio;</li>
 						<li>Lidocaína;</li>
@@ -221,12 +193,9 @@ const Sondas = () => {
 						<li>Água;</li>
 						<li>Recipiente para desprezar a urina;</li>
 					</ul>
-				</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7 md:col-span-2">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Passo a Passo de como inserir a sonda
-					</h3>
+				<Section title="Passo a Passo de como inserir a sonda" wide>
 					<ol className="list-decimal space-y-3 pl-5 leading-7">
 						<li>Separe os materiais da sondagem e coloque em ambiente limpo;</li>
 						<li>Lave as mãos e em seguida o órgão genital com água e sabão;</li>
@@ -253,21 +222,13 @@ const Sondas = () => {
 						problemas, como sangramento ou dor durante o procedimento. Relate
 						qualquer problema ao profissional de saúde mais próximo.
 					</div>
-				</section>
+				</Section>
 			</div>
 
-			<h2
-				id="vesical-demora"
-				className="scroll-mt-24 mb-6 mt-10 w-full bg-[#003366] px-4 py-3 text-xl font-bold text-white sm:text-2xl"
-			>
-				CUIDADOS COM SONDA VESICAL DE DEMORA
-			</h2>
+			<PageBanner id="vesical-demora">CUIDADOS COM SONDA VESICAL DE DEMORA</PageBanner>
 
 			<div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="text-[#003366] text-xl font-bold mb-4 border-b-2 border-[#003366] pb-2">
-						O que é?
-					</h3>
+				<Section title="O que é?">
 					<p>
 						É um dispositivo invasivo que percorre a uretra até a bexiga, para
 						permitir que a urina presente na bexiga seja esvaziada. A sonda fica
@@ -276,12 +237,9 @@ const Sondas = () => {
 					<div className="mt-5">
 						<Illustrations items={[{ src: vesicalPosicao, alt: 'Desenho da sonda passando pela uretra e do balonete dentro da bexiga.', caption: 'Posição da sonda vesical de demora na bexiga.', source: fonteCartilha }]} />
 					</div>
-				</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Fixação da Sonda
-					</h3>
+				<Section title="Fixação da Sonda">
 					<p>
 						Em pacientes mulheres a sonda deverá ser fixada na parte interna da
 						coxa. Nos pacientes homens a sonda deve ser sempre fixada em uma
@@ -293,15 +251,12 @@ const Sondas = () => {
 							{ src: vesicalFixacaoMasculina, alt: 'Ilustração de locais de fixação externa em paciente homem.', caption: 'Exemplos de fixação em paciente homem.', source: fonteCartilha },
 						]} />
 					</div>
-				</section>
+				</Section>
 
-				<section className="bg-white border-2 border-gray-200 p-6 text-base leading-7 md:col-span-2">
-					<h3 className="mb-3 border-b-2 border-[#003366] pb-2 text-lg font-bold leading-6 text-[#003366] sm:text-xl">
-						Cuidados com a Sonda
-					</h3>
-					<figure className="mb-5 max-w-xs">
+				<Section title="Cuidados com a Sonda" wide>
+					<figure className="mb-5 max-w-xs mx-auto">
 						<ImageFocus src={vesicalBolsa} alt="Bolsa coletora de urina pendurada na lateral da cama." className="mx-auto max-w-full" />
-						<figcaption className="mt-2 text-sm text-gray-700">Bolsa coletora na lateral da cama. Fonte: {fonteCartilha}</figcaption>
+						<figcaption className="mt-2 text-sm text-gray-700 text-center">Bolsa coletora na lateral da cama. Fonte: {fonteCartilha}</figcaption>
 					</figure>
 					<ul className="list-disc text-justify space-y-3 pl-5 leading-7 marker:font-bold marker:text-[#003366] marker:text-lg">
 						<li>
@@ -335,23 +290,9 @@ const Sondas = () => {
 							o retorno da urina.
 						</li>
 					</ul>
-				</section>
+				</Section>
 				
-				<div className="flex items-center justify-center pt-2 md:col-span-2">
-                        <button
-                            onClick={() => setIsRefModalOpen(true)}
-                            className="inline-flex min-h-11 cursor-pointer items-center gap-2 border-2 border-[#003366] bg-white px-6 py-2 font-bold text-[#003366] transition-colors duration-200 hover:bg-[#003366] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#003366]"
-                        >
-                            <BookOpen size={20} aria-hidden="true" />
-                            Ver Referências
-                        </button>
-                    </div>
-
-                    <ReferenceModal
-                        isOpen={isRefModalOpen}
-                        onClose={() => setIsRefModalOpen(false)}
-                        references={references}
-                    />
+				<References references={references} />
 			</div>
 		</PageLayout>
 	)

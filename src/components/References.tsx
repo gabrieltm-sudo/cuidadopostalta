@@ -4,7 +4,14 @@ import ReferenceModal from './ReferenceModal'
 
 type Reference = { title: string; url: string }
 
-export default function References({ items, accessedOn, imageSources = [] }: { items: Reference[]; accessedOn?: string; imageSources?: Reference[] }) {
+type ReferencesProps = {
+  items?: Reference[]
+  references?: string[]
+  accessedOn?: string
+  imageSources?: Reference[]
+}
+
+export default function References({ items = [], references = [], accessedOn, imageSources = [] }: ReferencesProps) {
   const [isRefModalOpen, setIsRefModalOpen] = useState(false)
 
   return (
@@ -24,6 +31,7 @@ export default function References({ items, accessedOn, imageSources = [] }: { i
         isOpen={isRefModalOpen}
         onClose={() => setIsRefModalOpen(false)}
         references={[
+          ...references,
           ...items.map(({ title, url }) => `${title} ${url}${accessedOn ? ` Acesso em: ${accessedOn}.` : ''}`),
           ...imageSources.map(({ title, url }) => `${title} ${url}`),
         ]}
