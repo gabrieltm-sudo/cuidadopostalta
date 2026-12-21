@@ -1,9 +1,14 @@
-import VideoRender from '../components/VideoRender'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { topicGroups } from '../topics'
 
-const Home = () => (
+const Home = () => {
+    useEffect(() => {
+        document.title = 'Cartilha de Cuidados Pós-Alta Hospitalar'
+    }, [])
+
+    return (
     <>
         <section className="border-b-8 border-[#0A4D68] bg-[#003366] px-4 py-8 text-white sm:px-8 sm:py-12">
             <div className="mx-auto max-w-6xl">
@@ -18,7 +23,7 @@ const Home = () => (
             </div>
         </section>
 
-        <main className="bg-gray-50 text-base leading-relaxed text-gray-700">
+        <main id="conteudo" tabIndex={-1} className="outline-none bg-gray-50 text-base leading-relaxed text-gray-700">
             <div className="mx-auto w-full max-w-7xl px-4 py-8">
                 <h2 className="mb-6 border-b-2 border-gray-200 pb-2 text-2xl font-bold text-[#003366]">
                     Escolha o assunto que deseja consultar:
@@ -39,6 +44,7 @@ const Home = () => (
 
             </div>
 
+            {/* Teste - Componente de vídeos
             <div className="mx-auto w-full max-w-7xl px-4 py-8">
                 <h2 className="mb-6 border-b-2 border-gray-200 pb-2 text-2xl font-bold text-[#003366]">
                     Vídeo explicativo
@@ -50,7 +56,7 @@ const Home = () => (
                     source="Fonte: XYZ"
                     className="mx-auto max-w-3xl"
                 />
-            </div>
+            </div>*/}
         </main>
 
         <footer className="border-t-4 border-[#003366] bg-white px-4 py-8 sm:px-8">
@@ -71,6 +77,7 @@ const Home = () => (
             </div>
         </footer>
     </>
-)
+    )
+}
 
 export default Home

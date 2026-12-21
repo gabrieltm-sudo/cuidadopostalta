@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Contrast } from 'lucide-react'
 
 const FontButtons = () => {
     const minScale = 1;
@@ -33,6 +34,13 @@ const FontButtons = () => {
         setScale(prev => Math.max(prev - 0.1, minScale));
     }
 
+    const [highContrast, setHighContrast] = useState<boolean>(() => localStorage.getItem('highContrast') === 'true');
+
+    useEffect(() => {
+        document.documentElement.classList.toggle('high-contrast', highContrast);
+        localStorage.setItem('highContrast', String(highContrast));
+    }, [highContrast]);
+
     const resetFont = () => {
         setScale(1);
     }
@@ -47,6 +55,15 @@ const FontButtons = () => {
             </button>
             <button onClick={increaseFont} className="min-h-11 min-w-11 px-4 py-2 font-bold text-[#003366] cursor-pointer hover:bg-gray-100 active:bg-gray-200" aria-label="Aumentar tamanho da fonte" title="Aumentar tamanho da fonte">
                 A<sup>+</sup>
+            </button>
+            <button
+                onClick={() => setHighContrast(prev => !prev)}
+                aria-pressed={highContrast}
+                className="flex min-h-11 min-w-11 items-center justify-center px-4 py-2 font-bold text-[#003366] cursor-pointer hover:bg-gray-100 active:bg-gray-200"
+                aria-label="Alto contraste"
+                title="Alto contraste"
+            >
+                <Contrast size={20} aria-hidden="true" />
             </button>
         </div>
     )

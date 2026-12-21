@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Home, Menu as MenuIcon, X } from 'lucide-react'
 import { topicGroups } from '../topics'
 import { InstitutionLogos } from './Header'
@@ -15,7 +15,7 @@ export default function Menu() {
   const closeMenu = () => drawer.current?.close()
 
   return (
-    <div className="flex items-center justify-between gap-4 bg-[#003366] px-4 py-2 text-white sm:px-8">
+    <div className="sticky top-0 z-40 flex items-center justify-between gap-4 bg-[#003366] px-4 py-2 text-white shadow-md sm:px-8">
       <button
         type="button"
         aria-label="Abrir menu"
@@ -26,7 +26,14 @@ export default function Menu() {
       >
         <MenuIcon size={24} aria-hidden="true" />
       </button>
-      {pathname === '/' && <InstitutionLogos onBlue />}
+      {pathname === '/' ? <InstitutionLogos onBlue /> : (
+        <Link
+          to="/"
+          className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/25 bg-white/12 px-4 text-sm font-bold hover:bg-white/25 focus-visible:outline-2 focus-visible:outline-white"
+        >
+          <Home size={18} aria-hidden="true" /> Início
+        </Link>
+      )}
 
       <dialog
         ref={drawer}

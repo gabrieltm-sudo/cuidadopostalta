@@ -15,8 +15,91 @@ html {
 	scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 @layer base {
-  p {
+  p,
+  .article-content li {
     @apply text-justify;
   }
+}
+
+
+/* ---------- Modo de alto contraste (botão em acessibilityFontButtons.tsx) ----------
+   Fundo preto, texto branco, títulos/links amarelos, bordas brancas. As classes do
+   Tailwind são sobrescritas aqui para não precisar de variantes em cada componente. */
+html.high-contrast {
+  color-scheme: dark;
+}
+
+html.high-contrast body,
+html.high-contrast [class*="bg-white"],
+html.high-contrast [class*="bg-gray-"],
+html.high-contrast [class*="bg-blue-"],
+html.high-contrast [class*="bg-red-"],
+html.high-contrast [class*="bg-slate-"],
+html.high-contrast [class*="bg-[#DCEEEF]"],
+html.high-contrast dialog {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html.high-contrast [class*="text-gray-"],
+html.high-contrast [class*="text-slate-"],
+html.high-contrast [class*="text-blue-"],
+html.high-contrast [class*="text-red-"] {
+  color: #fff !important;
+}
+
+/* Títulos, faixas, links e botões em amarelo */
+html.high-contrast h1,
+html.high-contrast h2,
+html.high-contrast h3,
+html.high-contrast h4,
+html.high-contrast a,
+html.high-contrast button,
+html.high-contrast [class*="text-[#003366]"],
+html.high-contrast [class*="text-[#0A4D68]"],
+html.high-contrast [class*="text-[#0a4d68]"] {
+  color: #ffeb3b !important;
+}
+
+html.high-contrast [class*="bg-[#003366]"],
+html.high-contrast [class*="from-[#0a4d68]"] {
+  background: #000 !important;
+  border: 2px solid #ffeb3b;
+}
+
+html.high-contrast [class*="border-"] {
+  border-color: #fff !important;
+}
+
+html.high-contrast [class*="border-red-"] {
+  border-color: #ffeb3b !important;
+}
+
+html.high-contrast a {
+  text-decoration: underline;
+}
+
+html.high-contrast :focus-visible {
+  outline: 3px solid #ffeb3b !important;
+  outline-offset: 2px;
+}
+
+/* Logos escuras ficam ilegíveis em fundo preto: coloca-as sobre fundo branco */
+html.high-contrast header img {
+  background: #fff;
+  padding: 2px;
 }
